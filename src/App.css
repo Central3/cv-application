@@ -1,0 +1,121 @@
+/* CSS Reset */
+
+/* 1. Use a more-intuitive box-sizing model */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* 2. Remove default margin */
+* {
+  margin: 0;
+}
+
+/* 6. Improve media defaults */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* 7. Inherit fonts for form controls */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* 8. Avoid text overflows */
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h1 {
+  font-size: 3rem;
+}
+
+body {
+  background-color: #f5f5f5;
+  font-family: "Open Sans", sans-serif;
+}
+
+/* form */
+.container {
+  padding: 32px;
+  border-radius: 24px;
+  margin: 8px 16px;
+  background-color: #ffffff;
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  min-width: 300px;
+  max-width: 500px;
+}
+
+input,
+textarea {
+  width: 100%;
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: 0;
+}
+
+input,
+button,
+textarea {
+  border: 0;
+  background-color: #f2f3f4;
+}
+
+button {
+  background-color: #28a745;
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+.container h2 {
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+}
+
+.form-chevron {
+  margin-left: auto;
+}
+
+input,
+label,
+button {
+  font-size: 1.5rem;
+}
+
+input,
+button,
+textarea {
+  border-radius: 24px;
+  padding: 8px 12px;
+  display: block;
+  margin: 8px 0;
+}
+
+.hidden {
+  display: none;
+}
