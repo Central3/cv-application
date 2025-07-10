@@ -1,17 +1,16 @@
 import { useState } from "react";
+import Icon from "@mdi/react";
+import { mdiChevronDownCircle, mdiChevronUpCircle, mdiSchool } from "@mdi/js";
 
-function EducationInfo() {
-  const [educationInfo, setEducationInfo] = useState({
-    schoolName: "",
-    studyTitle: "",
-    studyDate: "",
-  });
+function EducationInfo({
+  schoolName,
+  studyTitle,
+  studyDate,
+  saved,
+  handleChange,
+  handleSubmit,
+}) {
   const [toggleForm, setToggleForm] = useState(false);
-
-  function handleChange(event) {
-    const { name, value } = event.target;
-    setEducationInfo((prev) => ({ ...prev, [name]: value }));
-  }
 
   function handleClick() {
     setToggleForm(!toggleForm);
@@ -19,15 +18,28 @@ function EducationInfo() {
 
   return (
     <div className="container">
-      <h2 onClick={handleClick}>Education</h2>
-      <form className={toggleForm ? "education-info" : "education-info hidden"}>
+      <h2 onClick={handleClick}>
+        <Icon className="form-icon" path={mdiSchool} size={"2rem"} />
+        Education{" "}
+        {toggleForm ? (
+          <Icon className="form-chevron" path={mdiChevronUpCircle} size={1} />
+        ) : (
+          <Icon className="form-chevron" path={mdiChevronDownCircle} size={1} />
+        )}
+      </h2>
+      <form
+        onSubmit={handleSubmit}
+        className={toggleForm ? "education-info" : "education-info hidden"}
+      >
         <label>
           School Name:
           <input
             type="text"
             name="schoolName"
-            value={educationInfo.schoolName}
+            value={schoolName}
             onChange={handleChange}
+            disabled={saved}
+            required
           />
         </label>
         <label>
@@ -35,8 +47,10 @@ function EducationInfo() {
           <input
             type="text"
             name="studyTitle"
-            value={educationInfo.studyTitle}
+            value={studyTitle}
             onChange={handleChange}
+            disabled={saved}
+            required
           />
         </label>
         <label>
@@ -44,11 +58,13 @@ function EducationInfo() {
           <input
             type="date"
             name="studyDate"
-            value={educationInfo.studyDate}
+            value={studyDate}
             onChange={handleChange}
+            disabled={saved}
+            required
           />
         </label>
-        <button>Save</button>
+        <button className="save-btn">Save</button>
       </form>
     </div>
   );

@@ -1,28 +1,30 @@
-import { useState } from "react";
+import Icon from "@mdi/react";
+import { mdiAccount } from "@mdi/js";
 
-function GeneralInfo() {
-  const [generalInfo, setGeneralInfo] = useState({
-    name: "",
-    email: "",
-    phone: "",
-  });
-
-  function handleChange(event) {
-    const { name, value } = event.target;
-    setGeneralInfo((prev) => ({ ...prev, [name]: value }));
-  }
-
+function GeneralInfo({
+  name,
+  email,
+  phone,
+  saved,
+  handleChange,
+  handleSubmit,
+}) {
   return (
     <div className="container">
-      <h2>General Information</h2>
-      <form className="general-info">
+      <h2>
+        <Icon className="form-icon" path={mdiAccount} size={"2rem"} />
+        General Information
+      </h2>
+      <form onSubmit={handleSubmit} className="general-info">
         <label>
           Full Name:{" "}
           <input
             type="text"
             name="name"
-            value={generalInfo.name}
+            value={name}
             onChange={handleChange}
+            disabled={saved}
+            required
           />
         </label>
         <label>
@@ -30,8 +32,10 @@ function GeneralInfo() {
           <input
             type="email"
             name="email"
-            value={generalInfo.email}
+            value={email}
             onChange={handleChange}
+            disabled={saved}
+            required
           />
         </label>
         <label>
@@ -39,11 +43,13 @@ function GeneralInfo() {
           <input
             type="tel"
             name="phone"
-            value={generalInfo.phone}
+            value={phone}
             onChange={handleChange}
+            disabled={saved}
+            required
           />
         </label>
-        <button>Save</button>
+        <button className="save-btn">Save</button>
       </form>
     </div>
   );

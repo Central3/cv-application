@@ -82,8 +82,9 @@ textarea {
   background-color: #f2f3f4;
 }
 
-button {
-  background-color: #28a745;
+.save-btn {
+  background-color: #002366;
+  color: #fff;
 }
 
 button:hover {
@@ -97,8 +98,17 @@ button:hover {
   align-items: center;
 }
 
+.forms-container {
+  max-height: 100vh;
+  overflow: auto;
+}
+
 .form-chevron {
   margin-left: auto;
+}
+
+.form-icon {
+  margin-right: 4px;
 }
 
 input,

@@ -1,19 +1,22 @@
 import { useState } from "react";
+import Icon from "@mdi/react";
+import {
+  mdiChevronDownCircle,
+  mdiChevronUpCircle,
+  mdiBriefcase,
+} from "@mdi/js";
 
-function Experience() {
-  const [experienceInfo, setExperienceInfo] = useState({
-    company: "",
-    position: "",
-    startDate: "",
-    endDate: "",
-    responsibilities: "",
-  });
+function Experience({
+  company,
+  position,
+  startDate,
+  endDate,
+  responsibilities,
+  saved,
+  handleChange,
+  handleSubmit,
+}) {
   const [toggleForm, setToggleForm] = useState(false);
-
-  function handleChange(event) {
-    const { name, value } = event.target;
-    setExperienceInfo((prev) => ({ ...prev, [name]: value }));
-  }
 
   function handleClick() {
     setToggleForm(!toggleForm);
@@ -21,17 +24,27 @@ function Experience() {
 
   return (
     <div className="container">
-      <h2 onClick={handleClick}>Experience</h2>
+      <h2 onClick={handleClick}>
+        <Icon className="form-icon" path={mdiBriefcase} size={"2rem"} />
+        Experience
+        {toggleForm ? (
+          <Icon className="form-chevron" path={mdiChevronUpCircle} size={1} />
+        ) : (
+          <Icon className="form-chevron" path={mdiChevronDownCircle} size={1} />
+        )}
+      </h2>
       <form
         className={toggleForm ? "experience-info" : "experience-info hidden"}
+        onSubmit={handleSubmit}
       >
         <label>
           Company Name:
           <input
             type="text"
             name="company"
-            value={experienceInfo.company}
+            value={company}
             onChange={handleChange}
+            disabled={saved}
           />
         </label>
         <label>
@@ -39,8 +52,9 @@ function Experience() {
           <input
             type="text"
             name="position"
-            value={experienceInfo.position}
+            value={position}
             onChange={handleChange}
+            disabled={saved}
           />
         </label>
         <label>
@@ -48,8 +62,9 @@ function Experience() {
           <input
             type="date"
             name="startDate"
-            value={experienceInfo.startDate}
+            value={startDate}
             onChange={handleChange}
+            disabled={saved}
           />
         </label>
         <label>
@@ -57,19 +72,21 @@ function Experience() {
           <input
             type="date"
             name="endDate"
-            value={experienceInfo.endDate}
+            value={endDate}
             onChange={handleChange}
+            disabled={saved}
           />
         </label>
         <label>
           Responsibilites:
           <textarea
             name="responsibilities"
-            value={experienceInfo.responsibilities}
+            value={responsibilities}
             onChange={handleChange}
+            disabled={saved}
           ></textarea>
         </label>
-        <button>Save</button>
+        <button className="save-btn">Save</button>
       </form>
     </div>
   );
