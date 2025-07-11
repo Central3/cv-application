@@ -45,6 +45,7 @@ function Experience({
             value={company}
             onChange={handleChange}
             disabled={saved}
+            required
           />
         </label>
         <label>
@@ -55,6 +56,7 @@ function Experience({
             value={position}
             onChange={handleChange}
             disabled={saved}
+            required
           />
         </label>
         <label>
@@ -65,6 +67,7 @@ function Experience({
             value={startDate}
             onChange={handleChange}
             disabled={saved}
+            required
           />
         </label>
         <label>
@@ -75,6 +78,7 @@ function Experience({
             value={endDate}
             onChange={handleChange}
             disabled={saved}
+            required
           />
         </label>
         <label>

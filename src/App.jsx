@@ -2,6 +2,7 @@ import "./App.css";
 import GeneralInfo from "./components/GeneralInfo";
 import EducationInfo from "./components/EducationInfo";
 import Experience from "./components/Experience";
+import CVPreview from "./components/CVPreview";
 import { useState } from "react";
 
 function App() {
@@ -43,8 +44,8 @@ function App() {
 
   function handleGeneralInfoSubmit(event) {
     event.preventDefault();
-    setGeneralInfo((prev) => ({ ...prev, saved: true }));
-  }
+      setGeneralInfo((prev) => ({ ...prev, saved: true }));
+    }
 
   function handleEducationInfoSubmit(event) {
     event.preventDefault();
@@ -86,12 +87,12 @@ function App() {
           handleSubmit={handleExperienceInfoSubmit}
         />
       </div>
-    <>
-      <GeneralInfo />
-      <EducationInfo />
-      <Experience />
-    </>
-      </div>
+      <CVPreview
+        generalInfo={generalInfo}
+        educationInfo={educationInfo}
+        experienceInfo={experienceInfo}
+      />
+    </div>
   );
 }
 
