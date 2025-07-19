@@ -10,13 +10,13 @@ function App() {
     name: "",
     email: "",
     phone: "",
-    saved: false,
+    status: "typing",
   });
   const [educationInfo, setEducationInfo] = useState({
     schoolName: "",
     studyTitle: "",
     studyDate: "",
-    saved: false,
+    status: "typing",
   });
   const [experienceInfo, setExperienceInfo] = useState({
     company: "",
@@ -24,8 +24,9 @@ function App() {
     startDate: "",
     endDate: "",
     responsibilities: "",
-    saved: false,
+    status: "typing",
   });
+  const [originalFormData, setOriginalFormData] = useState(null);
 
   function handleGeneralInfoChange(event) {
     const { name, value } = event.target;
@@ -44,47 +45,68 @@ function App() {
 
   function handleGeneralInfoSubmit(event) {
     event.preventDefault();
-      setGeneralInfo((prev) => ({ ...prev, saved: true }));
+    if (generalInfo.status === "saved") {
+      handleEditCancel();
+      setOriginalFormData(generalInfo);
+      setGeneralInfo((prev) => ({ ...prev, status: "editing" }));
+    } else {
+      setGeneralInfo((prev) => ({ ...prev, status: "saved" }));
     }
+  }
 
   function handleEducationInfoSubmit(event) {
     event.preventDefault();
-    setEducationInfo((prev) => ({ ...prev, saved: true }));
+    if (educationInfo.status === "saved") {
+      handleEditCancel();
+      setOriginalFormData(educationInfo);
+      setEducationInfo((prev) => ({ ...prev, status: "editing" }));
+    } else {
+      setEducationInfo((prev) => ({ ...prev, status: "saved" }));
+    }
   }
 
   function handleExperienceInfoSubmit(event) {
     event.preventDefault();
-    setExperienceInfo((prev) => ({ ...prev, saved: true }));
+    if (experienceInfo.status === "saved") {
+      handleEditCancel();
+      setOriginalFormData(experienceInfo);
+      setExperienceInfo((prev) => ({ ...prev, status: "editing" }));
+    } else {
+      setExperienceInfo((prev) => ({ ...prev, status: "saved" }));
+    }
+  }
+
+  function handleEditCancel() {
+    if (generalInfo.status === "editing")
+      setGeneralInfo({ ...originalFormData, status: "saved" });
+    if (educationInfo.status === "editing")
+      setEducationInfo({ ...originalFormData, status: "saved" });
+    if (experienceInfo.status === "editing")
+      setExperienceInfo({ ...originalFormData, status: "saved" });
+
+    setOriginalFormData(null);
   }
 
   return (
     <div className="app-container">
       <div className="forms-container">
         <GeneralInfo
-          name={generalInfo.name}
-          email={generalInfo.email}
-          phone={generalInfo.phone}
-          saved={generalInfo.saved}
+          data={generalInfo}
           handleChange={handleGeneralInfoChange}
           handleSubmit={handleGeneralInfoSubmit}
+          handleCancel={handleEditCancel}
         />
         <EducationInfo
-          schoolName={educationInfo.schoolName}
-          studyTitle={educationInfo.studyTitle}
-          studyDate={educationInfo.studyDate}
-          saved={educationInfo.saved}
+          data={educationInfo}
           handleChange={handleEducationInfoChange}
           handleSubmit={handleEducationInfoSubmit}
+          handleCancel={handleEditCancel}
         />
         <Experience
-          company={experienceInfo.company}
-          position={experienceInfo.position}
-          startDate={experienceInfo.startDate}
-          endDate={experienceInfo.endDate}
-          responsibilities={experienceInfo.responsibilities}
-          saved={experienceInfo.saved}
+          data={experienceInfo}
           handleChange={handleExperienceInfoChange}
           handleSubmit={handleExperienceInfoSubmit}
+          handleCancel={handleEditCancel}
         />
       </div>
       <CVPreview

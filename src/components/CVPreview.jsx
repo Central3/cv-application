@@ -1,6 +1,8 @@
+import GeneralInfo from "./GeneralInfo";
+
 function CVPreview({ generalInfo, educationInfo, experienceInfo }) {
   function renderGeneralInfo() {
-    if (generalInfo.saved) {
+    if (generalInfo.status === "saved" || generalInfo.status === "editing") {
       return (
         <>
           <h1 className="cv-header">{generalInfo.name}</h1>
@@ -13,7 +15,10 @@ function CVPreview({ generalInfo, educationInfo, experienceInfo }) {
   }
 
   function renderEducationInfo() {
-    if (educationInfo.saved) {
+    if (
+      educationInfo.status === "saved" ||
+      educationInfo.status === "editing"
+    ) {
       return (
         <>
           <h2 className="cv-header">Education</h2>
@@ -27,7 +32,10 @@ function CVPreview({ generalInfo, educationInfo, experienceInfo }) {
   }
 
   function renderExperienceInfo() {
-    if (experienceInfo.saved) {
+    if (
+      experienceInfo.status === "saved" ||
+      experienceInfo.status === "editing"
+    ) {
       return (
         <>
           <h2 className="cv-header">Experience</h2>
@@ -45,13 +53,11 @@ function CVPreview({ generalInfo, educationInfo, experienceInfo }) {
 
   return (
     <div className="cv-container">
-      <h1 className="cv-header">
-        {renderGeneralInfo() === "" &&
-        renderEducationInfo() === "" &&
-        renderExperienceInfo() === ""
-          ? "CV Preview"
-          : ""}
-      </h1>
+      {renderGeneralInfo() === "" &&
+      renderEducationInfo() === "" &&
+      renderExperienceInfo() === "" ? (
+        <h1 className="cv-header">CV Preview</h1>
+      ) : null}
       <section>{renderGeneralInfo()}</section>
       <section>{renderEducationInfo()}</section>
       <section>{renderExperienceInfo()}</section>

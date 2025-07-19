@@ -82,13 +82,26 @@ textarea {
   background-color: #f2f3f4;
 }
 
-.save-btn {
+.action-btn {
   background-color: #002366;
   color: #fff;
   display: flex;
   align-items: center;
   margin-left: auto;
   justify-content: space-between;
+}
+
+.action-icon {
+  margin-right: 4px;
+}
+
+.edit-action {
+  display: flex;
+}
+
+.cancel-btn {
+  background-color: #7c0902;
+  margin-left: 4px;
 }
 
 button:hover {
@@ -159,7 +172,10 @@ textarea {
 }
 
 .cv-header {
-  color: #002366;
+  background-color: #002366;
+  color: #fff;
+  padding: 4px 8px;
+  margin-bottom: 8px;
 }
 
 .cv-container section {

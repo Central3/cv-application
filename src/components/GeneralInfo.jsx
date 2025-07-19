@@ -1,14 +1,11 @@
 import Icon from "@mdi/react";
-import { mdiAccount } from "@mdi/js";
+import { mdiAccount, mdiPencil, mdiCheck, mdiClose } from "@mdi/js";
 
-function GeneralInfo({
-  name,
-  email,
-  phone,
-  saved,
-  handleChange,
-  handleSubmit,
-}) {
+function GeneralInfo({ data, handleChange, handleSubmit, handleCancel }) {
+  const { name, email, phone, status } = data;
+  const isSaved = status === "saved";
+  const isEditing = status === "editing";
+
   return (
     <div className="container">
       <h2>
@@ -23,7 +20,7 @@ function GeneralInfo({
             name="name"
             value={name}
             onChange={handleChange}
-            disabled={saved}
+            disabled={isSaved}
             required
           />
         </label>
@@ -34,7 +31,7 @@ function GeneralInfo({
             name="email"
             value={email}
             onChange={handleChange}
-            disabled={saved}
+            disabled={isSaved}
             required
           />
         </label>
@@ -45,11 +42,35 @@ function GeneralInfo({
             name="phone"
             value={phone}
             onChange={handleChange}
-            disabled={saved}
+            disabled={isSaved}
             required
           />
         </label>
-        <button className="save-btn">Save</button>
+        {isEditing ? (
+          <div className="edit-action">
+            <button className="action-btn save-btn">
+              <Icon className="action-icon" path={mdiCheck} size={1} />
+              Save
+            </button>
+            <button
+              type="button"
+              className="action-btn cancel-btn"
+              onClick={handleCancel}
+            >
+              <Icon className="action-icon" path={mdiClose} size={1} />
+              Cancel
+            </button>
+          </div>
+        ) : (
+          <button className="action-btn edit-btn">
+            <Icon
+              className="action-icon"
+              path={isSaved ? mdiPencil : mdiCheck}
+              size={1}
+            />
+            {status === "saved" ? "Edit" : "Save"}
+          </button>
+        )}
       </form>
     </div>
   );

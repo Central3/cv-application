@@ -6,17 +6,12 @@ import {
   mdiBriefcase,
 } from "@mdi/js";
 
-function Experience({
-  company,
-  position,
-  startDate,
-  endDate,
-  responsibilities,
-  saved,
-  handleChange,
-  handleSubmit,
-}) {
+function Experience({ data, handleChange, handleSubmit, handleCancel }) {
   const [toggleForm, setToggleForm] = useState(false);
+  const { company, position, startDate, endDate, responsibilities, status } =
+    data;
+  const isSaved = status === "saved";
+  const isEditing = status === "editing";
 
   function handleClick() {
     setToggleForm(!toggleForm);
@@ -44,7 +39,7 @@ function Experience({
             name="company"
             value={company}
             onChange={handleChange}
-            disabled={saved}
+            disabled={isSaved}
             required
           />
         </label>
@@ -55,7 +50,7 @@ function Experience({
             name="position"
             value={position}
             onChange={handleChange}
-            disabled={saved}
+            disabled={isSaved}
             required
           />
         </label>
@@ -66,7 +61,7 @@ function Experience({
             name="startDate"
             value={startDate}
             onChange={handleChange}
-            disabled={saved}
+            disabled={isSaved}
             required
           />
         </label>
@@ -77,7 +72,7 @@ function Experience({
             name="endDate"
             value={endDate}
             onChange={handleChange}
-            disabled={saved}
+            disabled={isSaved}
             required
           />
         </label>
@@ -87,7 +82,7 @@ function Experience({
             name="responsibilities"
             value={responsibilities}
             onChange={handleChange}
-            disabled={saved}
+            disabled={isSaved}
           ></textarea>
         </label>
         <button className="save-btn">Save</button>

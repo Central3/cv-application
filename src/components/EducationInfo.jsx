@@ -2,15 +2,11 @@ import { useState } from "react";
 import Icon from "@mdi/react";
 import { mdiChevronDownCircle, mdiChevronUpCircle, mdiSchool } from "@mdi/js";
 
-function EducationInfo({
-  schoolName,
-  studyTitle,
-  studyDate,
-  saved,
-  handleChange,
-  handleSubmit,
-}) {
+function EducationInfo({ data, handleChange, handleSubmit, handleCancel }) {
   const [toggleForm, setToggleForm] = useState(false);
+  const { schoolName, studyTitle, studyDate, status } = data;
+  const isSaved = status === "saved";
+  const isEditing = status === "editing";
 
   function handleClick() {
     setToggleForm(!toggleForm);
@@ -38,7 +34,7 @@ function EducationInfo({
             name="schoolName"
             value={schoolName}
             onChange={handleChange}
-            disabled={saved}
+            disabled={isSaved}
             required
           />
         </label>
@@ -49,7 +45,7 @@ function EducationInfo({
             name="studyTitle"
             value={studyTitle}
             onChange={handleChange}
-            disabled={saved}
+            disabled={isSaved}
             required
           />
         </label>
@@ -60,7 +56,7 @@ function EducationInfo({
             name="studyDate"
             value={studyDate}
             onChange={handleChange}
-            disabled={saved}
+            disabled={isSaved}
             required
           />
         </label>
