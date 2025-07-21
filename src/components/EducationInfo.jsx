@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Icon from "@mdi/react";
 import { mdiChevronDownCircle, mdiChevronUpCircle, mdiSchool } from "@mdi/js";
+import RenderActionBtn from "./RenderActionBtn";
 
 function EducationInfo({ data, handleChange, handleSubmit, handleCancel }) {
   const [toggleForm, setToggleForm] = useState(false);
@@ -60,7 +61,11 @@ function EducationInfo({ data, handleChange, handleSubmit, handleCancel }) {
             required
           />
         </label>
-        <button className="save-btn">Save</button>
+        <RenderActionBtn
+          isEditing={isEditing}
+          isSaved={isSaved}
+          handleCancel={handleCancel}
+        />
       </form>
     </div>
   );

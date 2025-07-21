@@ -5,6 +5,7 @@ import {
   mdiChevronUpCircle,
   mdiBriefcase,
 } from "@mdi/js";
+import RenderActionBtn from "./RenderActionBtn";
 
 function Experience({ data, handleChange, handleSubmit, handleCancel }) {
   const [toggleForm, setToggleForm] = useState(false);
@@ -85,7 +86,11 @@ function Experience({ data, handleChange, handleSubmit, handleCancel }) {
             disabled={isSaved}
           ></textarea>
         </label>
-        <button className="save-btn">Save</button>
+        <RenderActionBtn
+          isEditing={isEditing}
+          isSaved={isSaved}
+          handleCancel={handleCancel}
+        />
       </form>
     </div>
   );

@@ -1,6 +1,8 @@
 import GeneralInfo from "./GeneralInfo";
 
 function CVPreview({ generalInfo, educationInfo, experienceInfo }) {
+  const options = { month: "numeric", year: "numeric" };
+  
   function renderGeneralInfo() {
     if (generalInfo.status === "saved" || generalInfo.status === "editing") {
       return (
@@ -15,6 +17,8 @@ function CVPreview({ generalInfo, educationInfo, experienceInfo }) {
   }
 
   function renderEducationInfo() {
+    const studyDate = new Date(educationInfo.studyDate);
+
     if (
       educationInfo.status === "saved" ||
       educationInfo.status === "editing"
@@ -24,7 +28,7 @@ function CVPreview({ generalInfo, educationInfo, experienceInfo }) {
           <h2 className="cv-header">Education</h2>
           <p>{educationInfo.schoolName}</p>
           <p>{educationInfo.studyTitle}</p>
-          <p>{educationInfo.studyDate}</p>
+          <p>{studyDate.toLocaleDateString("en-US", options)}</p>
         </>
       );
     }
@@ -32,6 +36,9 @@ function CVPreview({ generalInfo, educationInfo, experienceInfo }) {
   }
 
   function renderExperienceInfo() {
+    const startDate = new Date(experienceInfo.startDate);
+    const endDate = new Date(experienceInfo.endDate);
+
     if (
       experienceInfo.status === "saved" ||
       experienceInfo.status === "editing"
@@ -42,7 +49,8 @@ function CVPreview({ generalInfo, educationInfo, experienceInfo }) {
           <p>{experienceInfo.company}</p>
           <p>{experienceInfo.position}</p>
           <p>
-            {experienceInfo.startDate} - {experienceInfo.endDate}
+            {startDate.toLocaleDateString("en-US", options)} -{" "}
+            {endDate.toLocaleDateString("en-US", options)}
           </p>
           <p>{experienceInfo.responsibilities}</p>
         </>
