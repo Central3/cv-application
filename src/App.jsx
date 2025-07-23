@@ -113,6 +113,7 @@ function App() {
         generalInfo={generalInfo}
         educationInfo={educationInfo}
         experienceInfo={experienceInfo}
+        originalFormData={originalFormData}
       />
     </div>
   );
