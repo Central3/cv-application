@@ -7,15 +7,36 @@ import {
 } from "@mdi/js";
 import RenderActionBtn from "./RenderActionBtn";
 
-function Experience({ data, handleChange, handleSubmit, handleCancel }) {
+function Experience({ data, onSubmit, status, changeRenderStatus }) {
+  const [formData, setFormData] = useState(data);
   const [toggleForm, setToggleForm] = useState(false);
-  const { company, position, startDate, endDate, responsibilities, status } =
-    data;
-  const isSaved = status === "saved";
-  const isEditing = status === "editing";
+
+  const { company, position, startDate, endDate, responsibilities } = formData;
+  const isSaved = status.experience === "saved";
+  const isEditing = status.experience === "editing";
 
   function handleClick() {
     setToggleForm(!toggleForm);
+  }
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    changeRenderStatus("experience", "saved");
+    onSubmit(formData);
+  }
+
+  function handleEdit() {
+    changeRenderStatus("experience", "editing");
+  }
+
+  function handleCancel() {
+    setFormData({ ...data });
+    changeRenderStatus("experience", "saved");
   }
 
   return (
@@ -89,6 +110,7 @@ function Experience({ data, handleChange, handleSubmit, handleCancel }) {
         <RenderActionBtn
           isEditing={isEditing}
           isSaved={isSaved}
+          handleEdit={handleEdit}
           handleCancel={handleCancel}
         />
       </form>

@@ -1,7 +1,7 @@
 import Icon from "@mdi/react";
 import { mdiPencil, mdiCheck, mdiClose } from "@mdi/js";
 
-function RenderActionBtn({ isSaved, isEditing, handleCancel }) {
+function RenderActionBtn({ isSaved, isEditing, handleEdit, handleCancel }) {
   return isEditing ? (
     <div className="edit-action">
       <button className="action-btn save-btn">
@@ -18,7 +18,10 @@ function RenderActionBtn({ isSaved, isEditing, handleCancel }) {
       </button>
     </div>
   ) : (
-    <button className="action-btn edit-btn">
+    <button
+      className="action-btn edit-btn"
+      onClick={isSaved ? handleEdit : null}
+    >
       <Icon
         className="action-icon"
         path={isSaved ? mdiPencil : mdiCheck}

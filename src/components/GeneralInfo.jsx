@@ -1,11 +1,34 @@
 import Icon from "@mdi/react";
 import { mdiAccount } from "@mdi/js";
 import RenderActionBtn from "./RenderActionBtn";
+import { useState } from "react";
 
-function GeneralInfo({ data, handleChange, handleSubmit, handleCancel }) {
-  const { name, email, phone, status } = data;
-  const isSaved = status === "saved";
-  const isEditing = status === "editing";
+function GeneralInfo({ data, onSubmit, changeRenderStatus, status }) {
+  const [formData, setFormData] = useState(data);
+
+  const { name, email, phone } = formData;
+  const isSaved = status.general === "saved";
+  const isEditing = status.general === "editing";
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    changeRenderStatus("general", "saved");
+    onSubmit(formData);
+  }
+
+  function handleEdit() {
+    changeRenderStatus("general", "editing");
+  }
+
+  function handleCancel() {
+    setFormData({ ...data });
+    changeRenderStatus("general", "saved");
+  }
 
   return (
     <div className="container">
@@ -50,6 +73,7 @@ function GeneralInfo({ data, handleChange, handleSubmit, handleCancel }) {
         <RenderActionBtn
           isSaved={isSaved}
           isEditing={isEditing}
+          handleEdit={handleEdit}
           handleCancel={handleCancel}
         />
       </form>

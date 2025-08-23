@@ -3,14 +3,36 @@ import Icon from "@mdi/react";
 import { mdiChevronDownCircle, mdiChevronUpCircle, mdiSchool } from "@mdi/js";
 import RenderActionBtn from "./RenderActionBtn";
 
-function EducationInfo({ data, handleChange, handleSubmit, handleCancel }) {
+function EducationInfo({ data, onSubmit, status, changeRenderStatus }) {
+  const [formData, setFormData] = useState(data);
+
   const [toggleForm, setToggleForm] = useState(false);
-  const { schoolName, studyTitle, studyDate, status } = data;
-  const isSaved = status === "saved";
-  const isEditing = status === "editing";
+  const { schoolName, studyTitle, studyDate } = formData;
+  const isSaved = status.education === "saved";
+  const isEditing = status.education === "editing";
 
   function handleClick() {
     setToggleForm(!toggleForm);
+  }
+
+  function handleChange(event) {
+    const { name, value } = event.target;
+    setFormData((prev) => ({ ...prev, [name]: value }));
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault();
+    changeRenderStatus("education", "saved");
+    onSubmit(formData);
+  }
+
+  function handleEdit() {
+    changeRenderStatus("education", "editing");
+  }
+
+  function handleCancel() {
+    setFormData({ ...data });
+    changeRenderStatus("education", "saved");
   }
 
   return (
@@ -64,6 +86,7 @@ function EducationInfo({ data, handleChange, handleSubmit, handleCancel }) {
         <RenderActionBtn
           isEditing={isEditing}
           isSaved={isSaved}
+          handleEdit={handleEdit}
           handleCancel={handleCancel}
         />
       </form>

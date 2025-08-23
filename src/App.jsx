@@ -10,13 +10,11 @@ function App() {
     name: "",
     email: "",
     phone: "",
-    status: "typing",
   });
   const [educationInfo, setEducationInfo] = useState({
     schoolName: "",
     studyTitle: "",
     studyDate: "",
-    status: "typing",
   });
   const [experienceInfo, setExperienceInfo] = useState({
     company: "",
@@ -26,65 +24,14 @@ function App() {
     responsibilities: "",
     status: "typing",
   });
-  const [originalFormData, setOriginalFormData] = useState(null);
+  const [renderStatus, setRenderStatus] = useState({
+    general: "typing",
+    education: "typing",
+    experience: "typing",
+  });
 
-  function handleGeneralInfoChange(event) {
-    const { name, value } = event.target;
-    setGeneralInfo((prev) => ({ ...prev, [name]: value }));
-  }
-
-  function handleEducationInfoChange(event) {
-    const { name, value } = event.target;
-    setEducationInfo((prev) => ({ ...prev, [name]: value }));
-  }
-
-  function handleExperienceInfoChange(event) {
-    const { name, value } = event.target;
-    setExperienceInfo((prev) => ({ ...prev, [name]: value }));
-  }
-
-  function handleGeneralInfoSubmit(event) {
-    event.preventDefault();
-    if (generalInfo.status === "saved") {
-      handleEditCancel();
-      setOriginalFormData(generalInfo);
-      setGeneralInfo((prev) => ({ ...prev, status: "editing" }));
-    } else {
-      setGeneralInfo((prev) => ({ ...prev, status: "saved" }));
-    }
-  }
-
-  function handleEducationInfoSubmit(event) {
-    event.preventDefault();
-    if (educationInfo.status === "saved") {
-      handleEditCancel();
-      setOriginalFormData(educationInfo);
-      setEducationInfo((prev) => ({ ...prev, status: "editing" }));
-    } else {
-      setEducationInfo((prev) => ({ ...prev, status: "saved" }));
-    }
-  }
-
-  function handleExperienceInfoSubmit(event) {
-    event.preventDefault();
-    if (experienceInfo.status === "saved") {
-      handleEditCancel();
-      setOriginalFormData(experienceInfo);
-      setExperienceInfo((prev) => ({ ...prev, status: "editing" }));
-    } else {
-      setExperienceInfo((prev) => ({ ...prev, status: "saved" }));
-    }
-  }
-
-  function handleEditCancel() {
-    if (generalInfo.status === "editing")
-      setGeneralInfo({ ...originalFormData, status: "saved" });
-    if (educationInfo.status === "editing")
-      setEducationInfo({ ...originalFormData, status: "saved" });
-    if (experienceInfo.status === "editing")
-      setExperienceInfo({ ...originalFormData, status: "saved" });
-
-    setOriginalFormData(null);
+  function changeRenderStatus(sectionName, status) {
+    setRenderStatus((prev) => ({ ...prev, [sectionName]: status }));
   }
 
   return (
@@ -92,28 +39,34 @@ function App() {
       <div className="forms-container">
         <GeneralInfo
           data={generalInfo}
-          handleChange={handleGeneralInfoChange}
-          handleSubmit={handleGeneralInfoSubmit}
-          handleCancel={handleEditCancel}
+          onSubmit={(data) => {
+            setGeneralInfo(data);
+          }}
+          status={renderStatus}
+          changeRenderStatus={changeRenderStatus}
         />
         <EducationInfo
           data={educationInfo}
-          handleChange={handleEducationInfoChange}
-          handleSubmit={handleEducationInfoSubmit}
-          handleCancel={handleEditCancel}
+          onSubmit={(data) => {
+            setEducationInfo(data);
+          }}
+          status={renderStatus}
+          changeRenderStatus={changeRenderStatus}
         />
         <Experience
           data={experienceInfo}
-          handleChange={handleExperienceInfoChange}
-          handleSubmit={handleExperienceInfoSubmit}
-          handleCancel={handleEditCancel}
+          onSubmit={(data) => {
+            setExperienceInfo(data);
+          }}
+          status={renderStatus}
+          changeRenderStatus={changeRenderStatus}
         />
       </div>
       <CVPreview
         generalInfo={generalInfo}
         educationInfo={educationInfo}
         experienceInfo={experienceInfo}
-        originalFormData={originalFormData}
+        renderStatus={renderStatus}
       />
     </div>
   );
