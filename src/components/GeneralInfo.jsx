@@ -32,7 +32,7 @@ function GeneralInfo({ data, onSubmit, changeRenderStatus, status }) {
 
   return (
     <div className="container">
-      <h2>
+      <h2 className="form-header">
         <Icon className="form-icon" path={mdiAccount} size={"2rem"} />
         General Information
       </h2>

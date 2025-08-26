@@ -41,7 +41,7 @@ function Experience({ data, onSubmit, status, changeRenderStatus }) {
 
   return (
     <div className="container">
-      <h2 onClick={handleClick}>
+      <h2 className="form-header" onClick={handleClick}>
         <Icon className="form-icon" path={mdiBriefcase} size={"2rem"} />
         Experience
         {toggleForm ? (

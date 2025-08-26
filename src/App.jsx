@@ -11,18 +11,13 @@ function App() {
     email: "",
     phone: "",
   });
-  const [educationInfo, setEducationInfo] = useState({
-    schoolName: "",
-    studyTitle: "",
-    studyDate: "",
-  });
+  const [educationInfo, setEducationInfo] = useState([]);
   const [experienceInfo, setExperienceInfo] = useState({
     company: "",
     position: "",
     startDate: "",
     endDate: "",
     responsibilities: "",
-    status: "typing",
   });
   const [renderStatus, setRenderStatus] = useState({
     general: "typing",
@@ -48,7 +43,19 @@ function App() {
         <EducationInfo
           data={educationInfo}
           onSubmit={(data) => {
-            setEducationInfo(data);
+            setEducationInfo((prev) => [...prev, data]);
+          }}
+          deleteItem={(id) =>
+            setEducationInfo(educationInfo.filter((item) => item.id !== id))
+          }
+          saveEdit={(id, data) => {
+            setEducationInfo((prev) => {
+              return prev.map((item) => {
+                if (item.id === id) return data;
+                return item;
+              });
+            });
+            setRenderStatus((prev) => ({ ...prev, education: "saved" }));
           }}
           status={renderStatus}
           changeRenderStatus={changeRenderStatus}

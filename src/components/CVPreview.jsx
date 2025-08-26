@@ -31,13 +31,21 @@ function CVPreview({
     const isEditing = renderStatus.education === "editing";
     const isSaved = renderStatus.education === "saved";
 
+    const items = educationInfo.map((item) => {
+      return (
+        <div key={item.id}>
+          <p>{item.schoolName}</p>
+          <p>{item.studyTitle}</p>
+          <p>{formatDate(item.studyDate)}</p>
+        </div>
+      );
+    });
+
     if (isSaved || isEditing) {
       return (
         <>
           <h2 className="cv-header">Education</h2>
-          <p>{educationInfo.schoolName}</p>
-          <p>{educationInfo.studyTitle}</p>
-          <p>{formatDate(educationInfo.studyDate)}</p>
+          {items}
         </>
       );
     }
